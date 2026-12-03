@@ -9,3 +9,8 @@
 ## Shader syntax
 - Use TSL in threejs
 -
+
+## Comments
+- Use comments to explain the code
+- Use easy and simple comments
+- Use easy and fast readable comments
