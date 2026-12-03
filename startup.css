@@ -1,0 +1,79 @@
+:root {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #f0e9dd;
+    color-scheme: dark;
+    background: radial-gradient(ellipse at 50% 40%, #343229 0%, #1c1d1b 70%);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(100% - 2rem, 54rem);
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: clamp(3rem, 10vh, 7rem) clamp(1.25rem, 5vw, 3.5rem);
+}
+
+h1 {
+    max-width: 16ch;
+    margin: 0 0 1.5rem;
+    color: #f3eadc;
+    font-size: clamp(2.5rem, 7vw, 4.75rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+}
+
+p {
+    max-width: 38rem;
+    margin: 0 0 0.75rem;
+    color: #c5baaa;
+    font-family: Arial, sans-serif;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.7;
+}
+
+a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    min-height: 3.25rem;
+    margin-top: 1.5rem;
+    padding: 0.8rem 1.4rem;
+    border: 1px solid #a66c4e;
+    border-radius: 0.35rem;
+    background: #87583f;
+    color: #fff5e5;
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+a:hover {
+    background: #e7c89b;
+    color: #29241e;
+}
+
+a:focus-visible {
+    outline: 3px solid #e7c89b;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a {
+        transition: none;
+    }
+}
