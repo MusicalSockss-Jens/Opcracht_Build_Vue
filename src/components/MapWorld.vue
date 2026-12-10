@@ -1,8 +1,16 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { Map as MapLibreMap, NavigationControl } from '../lib/maplibreSetup.js'
+import { addLocationMarkers } from '../lib/locationMarkers.js'
+import { getLocationById } from '../data/locations.js'
+import { useLocale } from '../i18n/useLocale.js'
+import LanguageSwitch from './LanguageSwitch.vue'
+import LocationInfo from './LocationInfo.vue'
+import LocationPanel from './LocationPanel.vue'
 
 const host = ref(null)
+const activeLocation = ref(null)
+const { t } = useLocale()
 
 let map
 let resizeObserver
@@ -11,7 +19,6 @@ onMounted(() => {
   const container = host.value
   if (!container) return
 
-  // Stage 1: just the map (like the atlas demo, without markers yet)
   map = new MapLibreMap({
     container,
     /*
@@ -34,6 +41,17 @@ onMounted(() => {
   })
 
   map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right')
+
+  // Markers + clusters once the basemap style is ready
+  map.on('load', () => {
+    addLocationMarkers(map, {
+      onSelectLocation: openLocationById,
+    })
+    // Dev helper: inspect / click-test from browser console
+    if (import.meta.env.DEV) {
+      window.__stillePostMap = map
+    }
+  })
 
   /*
   ============================================================
@@ -71,6 +89,38 @@ onMounted(() => {
   resizeObserver.observe(container)
 })
 
+function openLocationById(locationId) {
+  activeLocation.value = getLocationById(locationId)
+}
+
+// Fly the map to a chosen gedenkplaats + show Wikipedia info
+function onSelectLocation(location) {
+  activeLocation.value = location
+  if (!map) return
+
+  map.flyTo({
+    center: [location.lng, location.lat],
+    zoom: location.zoom ?? 13,
+    essential: true,
+  })
+}
+
+function closeLocationInfo() {
+  activeLocation.value = null
+}
+
+// Zoom back out to the Europe overview of all sites
+function onOverview() {
+  activeLocation.value = null
+  if (!map) return
+
+  map.flyTo({
+    center: [14, 49],
+    zoom: 3.4,
+    essential: true,
+  })
+}
+
 onBeforeUnmount(() => {
   resizeObserver?.disconnect()
   map?.remove()
@@ -84,13 +134,18 @@ onBeforeUnmount(() => {
       ref="host"
       class="map-world"
       role="application"
-      aria-label="Wereldkaart. Sleep om te bewegen, scroll of gebruik de knoppen om in te zoomen."
+      :aria-label="t('mapAria')"
     ></div>
+
+    <LanguageSwitch />
+    <LocationInfo :location="activeLocation" @close="closeLocationInfo" />
+    <LocationPanel @select="onSelectLocation" @overview="onOverview" />
   </div>
 </template>
 
 <style scoped>
 .map-world-wrap {
+  position: relative;
   width: 100%;
   height: 100%;
   min-height: 100dvh;

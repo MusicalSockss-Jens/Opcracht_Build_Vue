@@ -1,0 +1,296 @@
+/**
+ * Gedenkplaatsen for the map panel.
+ * source: 'preset' = our own locations
+ * source: 'custom' = user-added
+ *
+ * name stays in the original language (never translated).
+ * Wikipedia info is found by searching this name (see wikipedia.js).
+ */
+export const presetLocations = [
+  {
+    id: 'kazerne-dossin',
+    name: 'Kazerne Dossin',
+    lng: 4.4784,
+    lat: 51.0337,
+    zoom: 14,
+    source: 'preset',
+  },
+  {
+    id: 'fort-breendonk',
+    name: 'Fort van Breendonk',
+    lng: 4.3411,
+    lat: 51.0564,
+    zoom: 14,
+    source: 'preset',
+  },
+  {
+    id: 'kamp-westerbork',
+    name: 'Kamp Westerbork',
+    lng: 6.6081,
+    lat: 52.9172,
+    zoom: 14,
+    source: 'preset',
+  },
+  {
+    id: 'auschwitz-birkenau',
+    name: 'Auschwitz-Birkenau',
+    lng: 19.1763,
+    lat: 50.0349,
+    zoom: 13,
+    source: 'preset',
+  },
+  {
+    id: 'dachau',
+    name: 'KZ-Gedenkstätte Dachau',
+    lng: 11.4677,
+    lat: 48.2699,
+    zoom: 14,
+    source: 'preset',
+  },
+  {
+    id: 'babyn-jar',
+    name: 'Babyn Jar',
+    lng: 30.4511,
+    lat: 50.4714,
+    zoom: 14,
+    source: 'preset',
+  },
+  {
+    id: 'boetsja',
+    name: 'Gedenkplaats Boetsja',
+    lng: 30.2202,
+    lat: 50.5468,
+    zoom: 13,
+    source: 'preset',
+  },
+  {
+    id: 'srebrenica',
+    name: 'Srebrenica-Potočari',
+    lng: 19.1608,
+    lat: 44.1589,
+    zoom: 13,
+    source: 'preset',
+  },
+  {
+    id: 'hiroshima',
+    name: 'Vredesgedenkteken Hiroshima',
+    lng: 132.4516,
+    lat: 34.3955,
+    zoom: 15,
+    source: 'preset',
+  },
+  {
+    id: 'anne-frank',
+    name: 'Huis Anne Frank',
+    lng: 4.8841,
+    lat: 52.3752,
+    zoom: 16,
+    source: 'preset',
+  },
+  {
+    id: 'sachsenhausen',
+    name: 'Gedenkstätte Sachsenhausen',
+    lng: 13.2627,
+    lat: 52.7656,
+    zoom: 14,
+    source: 'preset',
+  },
+  {
+    id: 'adelaarsnest',
+    name: 'Het Adelaarsnest',
+    lng: 13.0422,
+    lat: 47.6114,
+    zoom: 14,
+    source: 'preset',
+  },
+  {
+    id: 'fuhrerbunker',
+    name: 'Führerbunker',
+    lng: 13.3815,
+    lat: 52.5126,
+    zoom: 16,
+    source: 'preset',
+  },
+  {
+    id: 'utah-beach',
+    name: 'Utah Beach',
+    lng: -1.1869,
+    lat: 49.4167,
+    zoom: 14,
+    source: 'preset',
+  },
+  {
+    id: 'omaha-beach',
+    name: 'Omaha Beach',
+    lng: -0.8581,
+    lat: 49.3597,
+    zoom: 14,
+    source: 'preset',
+  },
+  {
+    id: 'gold-beach',
+    name: 'Gold Beach',
+    lng: -0.5569,
+    lat: 49.3422,
+    zoom: 14,
+    source: 'preset',
+  },
+  {
+    id: 'juno-beach',
+    name: 'Juno Beach',
+    lng: -0.4539,
+    lat: 49.3358,
+    zoom: 14,
+    source: 'preset',
+  },
+  {
+    id: 'sword-beach',
+    name: 'Sword Beach',
+    lng: -0.2542,
+    lat: 49.2786,
+    zoom: 14,
+    source: 'preset',
+  },
+  {
+    id: 'oosterbeek-airborne',
+    name: 'Airborne Museum Hartenstein',
+    lng: 5.8386,
+    lat: 51.9947,
+    zoom: 15,
+    source: 'preset',
+  },
+  {
+    id: 'midway-atoll',
+    name: 'Midway Atoll',
+    lng: -177.3761,
+    lat: 28.2101,
+    zoom: 12,
+    source: 'preset',
+  },
+  {
+    id: 'guadalcanal',
+    name: 'Guadalcanal',
+    lng: 160.1562,
+    lat: -9.6457,
+    zoom: 10,
+    source: 'preset',
+  },
+  {
+    id: 'leyte-gulf',
+    name: 'Leyte Gulf',
+    lng: 125.25,
+    lat: 10.75,
+    zoom: 10,
+    source: 'preset',
+  },
+  {
+    id: 'pearl-harbor',
+    name: 'Pearl Harbor',
+    lng: -157.95,
+    lat: 21.3645,
+    zoom: 13,
+    source: 'preset',
+  },
+  {
+    id: 'scapa-flow',
+    name: 'Scapa Flow',
+    lng: -3.05,
+    lat: 58.9,
+    zoom: 11,
+    source: 'preset',
+  },
+  {
+    id: 'rio-de-la-plata',
+    name: 'Río de la Plata',
+    lng: -56.5,
+    lat: -35.0,
+    zoom: 9,
+    source: 'preset',
+  },
+  {
+    id: 'campo-di-fossoli',
+    name: 'Campo di Fossoli',
+    lng: 10.9028,
+    lat: 44.8283,
+    zoom: 15,
+    source: 'preset',
+  },
+  {
+    id: 'fosse-ardeatine',
+    name: 'Mausoleo delle Fosse Ardeatine',
+    lng: 12.5088,
+    lat: 41.8584,
+    zoom: 15,
+    source: 'preset',
+  },
+  {
+    id: 'mont-valerien',
+    name: 'Mémorial de la France combattante',
+    lng: 2.2139,
+    lat: 48.8717,
+    zoom: 15,
+    source: 'preset',
+  },
+  {
+    id: 'chambon-sur-lignon',
+    name: 'Lieu de mémoire au Chambon-sur-Lignon',
+    lng: 4.3016,
+    lat: 45.0589,
+    zoom: 15,
+    source: 'preset',
+  },
+  {
+    id: 'bastogne-war-museum',
+    name: 'Bastogne War Museum',
+    lng: 5.7164,
+    lat: 50.0086,
+    zoom: 14,
+    source: 'preset',
+  },
+  {
+    id: 'kamp-vught-fusilladeplaats',
+    name: 'Nationaal Monument Kamp Vught - Fusilladeplaats',
+    lng: 5.2725,
+    lat: 51.6458,
+    zoom: 15,
+    source: 'preset',
+  },
+  {
+    id: 'topographie-des-terrors',
+    name: 'Topographie des Terrors',
+    lng: 13.3831,
+    lat: 52.5067,
+    zoom: 15,
+    source: 'preset',
+  },
+  {
+    id: 'muzeum-powstania-warszawskiego',
+    name: 'Muzeum Powstania Warszawskiego',
+    lng: 20.9803,
+    lat: 52.2325,
+    zoom: 15,
+    source: 'preset',
+  },
+  {
+    id: 'nagasaki-atomic-bomb-museum',
+    name: 'Nagasaki Atomic Bomb Museum',
+    lng: 129.8697,
+    lat: 32.7739,
+    zoom: 15,
+    source: 'preset',
+  },
+]
+
+/** Custom locations added by users (empty for now). */
+export const customLocations = []
+
+/** All locations: presets first, then custom. */
+export function getAllLocations() {
+  return [...presetLocations, ...customLocations]
+}
+
+/** Find one location by id. */
+export function getLocationById(id) {
+  return getAllLocations().find((location) => location.id === id) || null
+}
+
