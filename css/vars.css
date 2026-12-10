@@ -1,0 +1,24 @@
+/* Shared design tokens for the startup page */
+:root {
+    /* Fonts */
+    --font-body: 'Courier Prime', Courier, monospace;
+    --font-display: 'Shadows Into Light', cursive;
+
+    /* Colors */
+    --color-bg: #111512;
+    --color-text: #f0e9dd;
+    --color-heading: #f3eadc;
+    --color-text-muted: #c5baaa;
+    --color-text-lead: #e2d5c2;
+    --color-star: #f3e7c7;
+    --color-star-bright: #fff0cf;
+    --color-accent: #87583f;
+    --color-accent-border: #a66c4e;
+    --color-accent-soft: #c28b61;
+    --color-accent-hover: #e7c89b;
+    --color-btn-text: #fff5e5;
+    --color-btn-text-hover: #29241e;
+
+    /* Motion */
+    --ease-draw: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
