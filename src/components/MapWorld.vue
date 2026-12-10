@@ -1,6 +1,10 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { Map as MapLibreMap, NavigationControl } from '../lib/maplibreSetup.js'
+import {
+  AttributionControl,
+  Map as MapLibreMap,
+  NavigationControl,
+} from '../lib/maplibreSetup.js'
 import { addLocationMarkers } from '../lib/locationMarkers.js'
 import { getLocationById } from '../data/locations.js'
 import { useLocale } from '../i18n/useLocale.js'
@@ -37,16 +41,26 @@ onMounted(() => {
     style: 'https://tiles.openfreemap.org/styles/dark',
     center: [14, 49],
     zoom: 3.4,
-    attributionControl: { compact: true },
+    // Own attribution control below: start as "i" button, expand on click
+    attributionControl: false,
   })
 
   map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right')
+  map.addControl(new AttributionControl({ compact: true }), 'bottom-right')
 
   // Markers + clusters once the basemap style is ready
   map.on('load', () => {
     addLocationMarkers(map, {
       onSelectLocation: openLocationById,
     })
+
+    // Force collapsed "i" credit button (license text on click)
+    const attrib = container.querySelector('.maplibregl-ctrl-attrib')
+    if (attrib) {
+      attrib.classList.add('maplibregl-compact')
+      attrib.classList.remove('maplibregl-compact-show')
+    }
+
     // Dev helper: inspect / click-test from browser console
     if (import.meta.env.DEV) {
       window.__stillePostMap = map
@@ -164,6 +178,21 @@ onBeforeUnmount(() => {
   outline-offset: -3px;
 }
 
+/* Stack zoom + info under each other in the bottom-right */
+.map-world :deep(.maplibregl-ctrl-bottom-right) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+  right: 0.85rem;
+  bottom: 0.85rem;
+}
+
+.map-world :deep(.maplibregl-ctrl-bottom-right .maplibregl-ctrl) {
+  float: none;
+  margin: 0;
+}
+
 .map-world :deep(.maplibregl-ctrl-group) {
   background: rgba(11, 12, 14, 0.88);
   border: 1px solid rgba(229, 223, 211, 0.28);
@@ -184,30 +213,105 @@ onBeforeUnmount(() => {
   filter: invert(1) brightness(0.92);
 }
 
-.map-world :deep(.maplibregl-ctrl-attrib) {
-  background: rgba(11, 12, 14, 0.72);
+/* Kill MapLibre's default blue focus glow */
+.map-world :deep(.maplibregl-ctrl-attrib-button:focus),
+.map-world :deep(.maplibregl-ctrl-group button:focus) {
+  box-shadow: none;
+}
+
+/* Collapsed credit button: same size/look as zoom buttons */
+.map-world :deep(.maplibregl-ctrl-attrib.maplibregl-compact) {
+  position: relative;
+  box-sizing: border-box;
+  width: 2.25rem;
+  height: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0;
+  margin: 0;
+  border: 1px solid rgba(229, 223, 211, 0.28);
+  border-radius: 0;
+  background: rgba(11, 12, 14, 0.88);
   color: #e5dfd3;
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 0.7rem;
+  overflow: visible;
+}
+
+.map-world :deep(.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: none;
+  color: #e5dfd3;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 2.25rem;
+  text-align: center;
+  box-shadow: none;
+}
+
+.map-world :deep(.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button)::after {
+  content: 'i';
+}
+
+/* Expanded: credits panel, close (×) in the top-right corner */
+.map-world :deep(.maplibregl-ctrl-attrib.maplibregl-compact-show) {
+  width: auto;
+  max-width: min(70vw, 20rem);
+  height: auto;
+  min-height: 2.25rem;
+  padding: 0.55rem 2.1rem 0.55rem 0.7rem;
+}
+
+.map-world :deep(.maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button) {
+  inset: auto;
+  top: 0.15rem;
+  right: 0.15rem;
+  left: auto;
+  bottom: auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  line-height: 1.5rem;
+  font-size: 1.05rem;
+  font-style: normal;
+}
+
+.map-world :deep(.maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button)::after {
+  content: '×';
 }
 
 .map-world :deep(.maplibregl-ctrl-attrib a) {
   color: #e5dfd3;
 }
 
-.map-world :deep(.maplibregl-ctrl-attrib a:focus-visible) {
+.map-world :deep(.maplibregl-ctrl-attrib a:focus-visible),
+.map-world :deep(.maplibregl-ctrl-attrib-button:focus-visible),
+.map-world :deep(.maplibregl-ctrl-group button:focus-visible) {
   outline: 2px solid #e5dfd3;
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 @media (max-width: 640px) {
   .map-world :deep(.maplibregl-ctrl-bottom-right) {
-    margin: 0 0.5rem 0.5rem 0;
+    right: 0.5rem;
+    bottom: 0.5rem;
   }
 
-  .map-world :deep(.maplibregl-ctrl-attrib) {
+  .map-world :deep(.maplibregl-ctrl-attrib.maplibregl-compact-show) {
+    max-width: min(72vw, 16rem);
     font-size: 0.65rem;
-    max-width: 70vw;
   }
 }
 </style>
