@@ -159,8 +159,27 @@ watch(
 .location-info__body {
   padding: 0.75rem 0.85rem 0.9rem;
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(229, 223, 211, 0.35) transparent;
+}
+
+.location-info__body::-webkit-scrollbar {
+  width: 10px;
+}
+
+.location-info__body::-webkit-scrollbar-track {
+  background: #141820;
+}
+
+.location-info__body::-webkit-scrollbar-thumb {
+  background: #e5dfd3;
+  border-radius: 5px;
+}
+
+.location-info__body::-webkit-scrollbar-thumb:hover {
+  background: #f2eee6;
+}
+
+.location-info__body::-webkit-scrollbar-button {
+  display: none;
 }
 
 .location-info__status {

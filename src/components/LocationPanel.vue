@@ -171,16 +171,27 @@ function goToOverview() {
   padding: 0.15rem 0 0.35rem;
   max-height: inherit;
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(229, 223, 211, 0.35) transparent;
 }
 
 .location-panel__list::-webkit-scrollbar {
-  width: 4px;
+  width: 10px;
+}
+
+.location-panel__list::-webkit-scrollbar-track {
+  background: #141820;
 }
 
 .location-panel__list::-webkit-scrollbar-thumb {
-  background: rgba(229, 223, 211, 0.35);
+  background: #e5dfd3;
+  border-radius: 5px;
+}
+
+.location-panel__list::-webkit-scrollbar-thumb:hover {
+  background: #f2eee6;
+}
+
+.location-panel__list::-webkit-scrollbar-button {
+  display: none;
 }
 
 .location-panel__item {
