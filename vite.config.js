@@ -16,10 +16,10 @@ export default defineConfig({
     },
   },
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
-        startup: fileURLToPath(new URL('./startup.html', import.meta.url)),
+        map: fileURLToPath(new URL('./map.html', import.meta.url)),
       },
     },
   },

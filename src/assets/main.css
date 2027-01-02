@@ -1,35 +1,65 @@
-@import './base.css';
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
+html,
+body,
 #app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  background: #1a1f28;
 }
 
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #e5dfd3;
 }
 
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
+/* Selected text color */
+::selection {
+  background: #e5dfd3;
+  color: #0b0c0e;
 }
 
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
+::-moz-selection {
+  background: #e5dfd3;
+  color: #0b0c0e;
+}
 
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
+/*
+ * Important: do NOT set scrollbar-width / scrollbar-color here.
+ * In Chrome those win over ::-webkit-scrollbar and show the gray OS bar.
+ */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141820;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e5dfd3;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f2eee6;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* Firefox only */
+@-moz-document url-prefix() {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #e5dfd3 #141820;
   }
 }
